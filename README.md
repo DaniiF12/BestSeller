@@ -1,33 +1,30 @@
-# Comparador de Precios de Ropa 👕👟
+# BestSeller Clothes 👕👟
 
-Proyecto realizado como trabajo final de grado superior.  
-Aplicación web que permite comparar el precio de una prenda en distintas tiendas y ver dónde es más barata.
+Proyecto final del Grado Superior de Desarrollo de Aplicaciones Web.  
+Se trata de un **comparador de precios de ropa** que muestra diferentes tiendas y ordena las prendas según el precio más bajo disponible.
 
-## Tecnologías utilizadas
-- **Frontend:** Angular, HTML, CSS, Bootstrap
-- **Backend:** PHP
-- **Base de datos:** MySQL
-- **Otros:** XAMPP para entorno local
+## 🚀 Tecnologías usadas
+- Frontend: HTML, CSS, Bootstrap, Angular
+- Backend: PHP, MySQL
+- Extras: PWA, APIs, Responsive Design
 
-## Funcionalidades principales
-- Catálogo de prendas
-- Comparación de precios entre distintas tiendas
-- Ordenación por precio (de menor a mayor)
-- Búsqueda y filtrado de productos
+## 🔧 Funcionalidades principales
+- Catálogo de ropa con filtro de precios.
+- Comparador entre diferentes tiendas.
+- Búsqueda de productos.
+- Base de datos MySQL estructurada para productos, usuarios y tiendas.
 
-## Cómo probarlo
-1. Instalar XAMPP.
-2. Copiar la carpeta `Código` dentro de `htdocs/`.
-3. Crear una base de datos en MySQL y **importar** el archivo de `BBDD/`.
-4. Abrir el navegador en `http://localhost/` para usar la aplicación.
+## 📂 Estructura
+- `/src` → código principal.
+- `/sql` → scripts de base de datos.
+- `/docs` → documentación y plan de empresa.
 
-## Documentación incluida
-- Plan de empresa y memoria
-- Plan de tesorería
-- Presentación
-- Vídeo demostración
+## ▶️ Cómo ejecutar en local
+1. Clonar el repo: `git clone https://github.com/TUUSUARIO/BestSeller.git`
+2. Copiar carpeta a `htdocs` de XAMPP.
+3. Importar la base de datos desde `/sql/bestseller.sql`.
+4. Iniciar Apache y MySQL en XAMPP.
+5. Abrir en navegador: `http://localhost/BestSeller`
 
-## Capturas / Vídeo
-Se puede ver el funcionamiento en la carpeta `Video/`.
-
----
+## ✨ Autor
+**Daniel F.** – Proyecto final de grado.
