@@ -1,0 +1,118 @@
+<html>
+<main class="precios" style="margin:auto;">
+  <body>
+  <div *ngFor="let precio of precios">
+    <p></p>
+    <div class="container">
+      <div class="row row-cols-2">
+        <a href="{{precio.enlace}}" style="text-decoration: none; color: black;">
+          <div class="col"><h5 style="color: black;">{{precio.tienda}}</h5></div>
+          <div class="col"><h3 style="color:#3ac45a;">{{precio.precio}}€</h3></div>
+          <br>
+        </a>
+      </div>
+      <div *ngFor="let precio of precios"></div>
+      <div>
+        <button class="btn btn-danger" *ngIf="logoutbtn && isAdmin()" (click)="deletePrecio(precio.id, iControl)">Eliminar</button>
+        <button class="btn btn-success" id="mostrar" *ngIf="logoutbtn && isAdmin()" (click)="getPrecio(precio.id);toggleDisplayDiv();">Editar</button>
+        <br><br>
+        
+               
+    </div>
+
+  </div>
+  </div>
+  <div id="addprice" [hidden]="isShowDiv">
+  <form [formGroup]="priceForm" class="card border-dark p-2" id="formulario" >
+
+      <div class="form-group">
+
+        <br>
+
+<h2 class="text-center" style="margin:auto;">Actualizar</h2>
+<div *ngIf="Error" class="text-center text-danger">
+<p> Please fill the entire form, Maybe some field is not correct </p>
+</div>
+
+<div class="row">
+
+<div class="col-md-3">
+
+</div>
+
+<div class="col-md-6 col-md-offset-3">
+
+<div class="jumbotron">
+
+
+<div class="form-group">
+
+  <label class="m-1" for="tienda">Id</label>
+<input
+[class.is-invalid]="priceForm.get('id')?.touched && priceForm.get('id')?.invalid"
+readonly
+formControlName="id"
+type="number"
+name="id"
+formControlName="id"
+autocomplete="off"
+class="form-control input-sm"
+placeholder="id"
+required
+>
+
+<label class="m-1" for="tienda">Tienda</label>
+<input
+[class.is-invalid]="priceForm.get('tienda')?.touched && priceForm.get('tienda')?.invalid"
+formControlName="tienda"
+type="text"
+name="tienda"
+formControlName="tienda"
+autocomplete="off"
+class="form-control input-sm"
+placeholder="Tienda"
+required
+>
+
+
+</div>
+
+
+<div class="form-group">
+
+<label class="m-1" for="precio">Precio</label>
+<input
+[class.is-invalid]="priceForm.get('precio')?.touched && priceForm.get('precio')?.invalid"
+formControlName="precio"
+type="number"
+name="precio"
+formControlName="precio"
+autocomplete="off"
+class="form-control input-sm"
+placeholder="Precio"
+required
+>
+
+</div>
+
+<br>
+
+<button type="submit" class="btn btn-success m-2" (click)="updatePrecio()">Actualizar</button>
+
+
+</div>
+
+</div>
+<div class="col-md-3">
+
+</div>
+</div>
+
+      </div>
+         <br>
+    </form>
+</div>                    
+</body>
+</main>
+  </html>
+

@@ -1,0 +1,222 @@
+<html>
+
+ <main class="comentarios">
+  <br><br>
+  <br><br>
+
+
+<div class='card'>
+  <div class='card-header'>
+    <h3 style="color: black;">{{post?.title}}</h3>
+    <input id="toggle-heart" type="checkbox" (click)='desear(post.title,post.marca,post.tipo,post.nota,post.photo,post.id)'/>
+    <label for="toggle-heart" aria-label="like">❤</label>
+  </div>
+
+
+
+
+      <div class="container">
+        <div class="colorselector">
+        <h3 class="text1">Escoja su color preferido:</h3>
+        <div class="color-select">
+            <div id="negro"></div>
+            <div id="azul"></div>
+            <div id="gris"></div>
+        </div>
+      </div>
+        <br><br>
+      <div class='col-md-8'>
+        <div class='row'>
+          <div class='col-md-4'>Nombre:</div>
+          <div class='col-md-8'>{{post.title}}</div>
+        </div>
+        <div class='row'>
+          <div class='col-md-4'>Marca:</div>
+          <div class='col-md-8'>{{post.marca}}</div>
+        </div>
+        <div class='row'>
+          <div class='col-md-4'>Tipo:</div>
+          <div class='col-md-8'>{{post.tipo}}</div>
+        </div>
+        <div class='row'>
+          <div class='col-md-4'>Nota:</div>
+          <div class='col-md-8'>{{post.nota}}</div>
+        </div>
+      </div>
+      <div id="divfoto" class='col-md-4'>
+        <img id="foto" class='center-block img-responsive'
+             [style.width.px]='200'
+             [style.margin.px]='2'
+             [src]='post.photo'
+             [title]='post.title'>
+      </div>
+  </div>
+
+  <p><br><br></p>
+
+  <div class="row">
+  <div id="talla" style="background-color: rgba(130, 219, 248, 0.445);">
+    <h1 >Calculadora de talla</h1>
+
+    <div class="display">
+      <p  id="result">XS</p>
+      <p  id="category"></p>
+   </div>
+
+   <div class="row">
+    <input type="range" min="40" max="200" value="40" id="weight" oninput="calculate()"><br>
+    <span style="color: black;" id="weight-val">40 kg</span>
+ </div>
+ <div class="row">
+   <input type="range" min="140" max="220" value="140" id="height" oninput="calculate()"><br>
+   <span style="color: black;" id="height-val">140 cm</span>
+ </div>
+
+  </div>
+</div>
+
+  <br>
+
+    <app-show-precios>    
+      
+    </app-show-precios>
+
+
+  <br>
+
+
+  <button class="btn btn-info" id="mostrar" *ngIf="logoutbtn && isAdmin()"  (click)=toggleDisplayDiv() style='width:130px;margin-left: 15px;color: white; '>Añadir Precio</button>
+
+                <br><br>
+                <div id="addprice" [hidden]="isShowDiv">
+                  <form [formGroup]="priceForm" (ngSubmit)="postprice(priceForm)" class="card border-dark p-2" id="formulario" >
+
+                    <div class="form-group">
+
+                      <br>
+
+<h2 class="text-center" style="margin:auto;">Añadir Precio</h2>
+<div *ngIf="Error" class="text-center text-danger">
+   <p> Please fill the entire form, Maybe some field is not correct </p>
+</div>
+
+<div class="row">
+
+  <div class="col-md-3">
+
+  </div>
+
+  <div class="col-md-6 col-md-offset-3">
+
+    <div class="jumbotron">
+
+
+        <div class="form-group">
+
+          <label class="m-1" for="name">Tienda</label>
+          <input
+          [class.is-invalid]="angForm.get('tienda')?.touched && angForm.get('tienda')?.invalid"
+            formControlName="tienda"
+            type="text"
+            name="tienda"
+            formControlName="tienda"
+            autocomplete="off"
+            class="form-control input-sm"
+            placeholder="Tienda"
+            required
+            >
+
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="m-1" for="name">Precio</label>
+          <input
+            [class.is-invalid]="angForm.get('precio')?.touched && angForm.get('precio')?.invalid"
+            formControlName="precio"
+            type="number"
+            name="precio"
+            formControlName="precio"
+            autocomplete="off"
+            class="form-control input-sm"
+            placeholder="Precio"
+            required
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label class="m-1" for="name">Enlace</label>
+          <input
+            [class.is-invalid]="angForm.get('enlace')?.touched && angForm.get('enlace')?.invalid"
+            formControlName="enlace"
+            type="text"
+            name="enlace"
+            formControlName="enlace"
+            autocomplete="off"
+            class="form-control input-sm"
+            placeholder="Enlace"
+            required
+          >
+
+        </div>
+
+        <br>
+
+        <button type="submit" class="btn btn-success m-2" >Añadir Precio</button>
+
+
+    </div>
+
+  </div>
+  <div class="col-md-3">
+
+  </div>
+
+</div>
+
+                    </div>
+                       <br>
+                  </form>
+
+                </div>
+
+  <br>
+
+
+  <div class='card-footer'>
+
+    <button class='btn btn-outline-secondary'
+            style='width:80px'
+            (click)='goBack()'>
+      <i class='fa fa-chevron-left'></i> Atrás
+    </button>
+
+    <button class="btn btn-danger" style="margin-left: 10px;" *ngIf="logoutbtn && isAdmin()" (click)="deletePost(post.id)">Eliminar</button>
+
+  </div>
+</div>
+
+<br>
+
+<form id="añadecomentario" [formGroup]="angForm" (ngSubmit)="postcomentario(angForm)" autocomplete="off" >
+  <div class="form-group">
+    <h5 style="color: #AD3DFF;"><label for="comentario"> Añade un comentario </label></h5>
+    <br>
+    <input  formControlName="comentario" type="comentario" name="comentario" formControlName="comentario" autocomplete="off" class="form-control input-sm" placeholder="Comentario" required>
+    <br>
+    <input  formControlName="nota" type="number" name="nota" formControlName="nota" autocomplete="off" class="form-control input-sm" placeholder="Nota" min="0" max="10" required>
+    <br>
+  </div>
+  <button type="submit" class="btn btn-primary"> Submit </button>
+</form>
+<app-show-comentarios></app-show-comentarios>
+  <div class="col">
+    <app-star-rating></app-star-rating>
+  </div>
+
+</main>
+</html>

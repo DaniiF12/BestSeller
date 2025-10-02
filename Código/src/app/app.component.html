@@ -1,0 +1,212 @@
+<html>
+  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
+
+
+<body class="mat-app-background">
+
+  <nav class="container navbar navbar-expand-lg navbar-light menu1">
+
+
+    <div class="container collapse navbar-collapse p-2" id="navbarNav">
+
+
+        <a class="navbar-brand" routerLink="inicio">
+          <div id="card" name="card">
+            <img src="assets/logo.png" routerLink="inicio" alt="Card Back"  style="max-height:60px;">
+            <img src="assets/logomorado.png" routerLink="inicio" class="img-top" alt="Card Front"   style="max-height:60px;">
+          </div>
+        </a>
+
+
+
+      <button class="navbar-toggler float-end" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse p-2 nav1" id="navbarNav">
+    <ul class="navbar-nav mr-auto">
+
+      <li class="nav-item">
+
+        <button type="button" routerLink="inicio">
+          Inicio
+        </button>
+
+      </li>
+
+      <li class="nav-item">
+
+
+        <ul class="nav">
+          <li>
+            <button type="button" routerLink="galeria">
+            <a href="galeria">Ropa</a>
+            </button>
+            <ul>
+              <li><a href="sudaderas"><button type="button">Sudaderas</button></a></li>
+              <li><a href="camisetas"><button type="button">Camisetas</button></a></li>
+              <li><a href="pantalones"><button type="button">Pantalones</button></a></li>
+              <li><a href="zapatillas"><button type="button">Zapatillas</button></a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+
+
+      </li>
+
+      <li class="nav-item">
+
+
+        <ul class="nav">
+          <li>
+            <button type="button" routerLink="galeria">
+            <a href="galeria">Tops</a>
+            </button>
+            <ul>
+              <li><a href="mejores"><button type="button">Mejores Prendas</button></a></li>
+              <li><a href="peores"><button type="button">Peores Prendas</button></a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+
+
+      </li>
+
+
+      <li class="nav-item">
+
+
+        <ul class="nav">
+          <li>
+            <button type="button" routerLink="listar" *ngIf="logoutbtn && isAdmin()">
+            <a href="listar">Administrador</a>
+            </button>
+            <ul>
+              <li><a href="listar"><button type="button" routerLink="listar" *ngIf="logoutbtn && isAdmin()" >Listar</button></a></li>
+              <li><a href="add"><button type="button" routerLink="add" *ngIf="logoutbtn && isAdmin()">Añadir Usuario</button></a></li>
+              <li><a href="addPost"><button type="button" routerLink="addPost" *ngIf="logoutbtn && isAdmin()">Añadir Ropa</button></a></li>
+              <li><a href="dashboard"><button type="button" routerLink="dashboard" *ngIf="logoutbtn && isAdmin()">Dashboard</button></a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+
+
+      </li>
+
+      <li class="nav-item">
+
+
+        <ul class="nav">
+          <li>
+            <button type="button" routerLink="moderador" *ngIf="logoutbtn && isModerador()">
+            <a href="moderador">Moderador</a>
+            </button>
+          </li>
+        </ul>
+
+
+
+      </li>
+
+
+
+      <li class="nav-item">
+
+        <button type="button" routerLink="quiz" >
+          Quiz
+        </button>
+
+      </li>
+
+      <li class="nav-item">
+
+        <button type="button" routerLink="test" >
+          Test
+        </button>
+
+      </li>
+
+
+      <li class="nav-item">
+
+        <button type="button" *ngIf="logoutbtn" routerLink="blog" >
+          Blog
+        </button>
+
+      </li>
+
+
+      <li class="nav-item">
+
+
+        <ul class="nav">
+          <li>
+            <button type="button" routerLink="perfil" >
+            <a href="perfil">Perfil</a>
+            </button>
+            <ul>
+              <li><a href="perfil"><button type="button" routerLink="perfil" *ngIf="logoutbtn">Mi Perfil</button></a></li>
+              <li><a href="deseos"><button type="button" *ngIf="logoutbtn">Mi Lista De Deseos</button></a></li>
+              <li><a href="login"><button type="button" routerLink="login" *ngIf="loginbtn">Login</button></a></li>
+              <li><a href="registro"><button type="button" routerLink="registro" *ngIf="loginbtn">Registrarse</button></a></li>
+              <li><a href=""><button type="button" *ngIf="logoutbtn" (click)="logout()">Cerrar Sesión</button></a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+      </li>
+
+      <li class="nav-item">
+
+        <button type="button" routerLink="contacto"  *ngIf="logoutbtn">
+          Contacto
+        </button>
+
+      </li>
+
+      <li class="nav-item">
+
+          <button *ngIf="logoutbtn" class="text-muted" routerLink="perfil"><img src="{{user.photo}}"
+            style="width: 30px;"/>{{user.name}}</button>
+
+      </li>
+
+      <li class="nav-item">
+
+
+        <app-theme-switcher></app-theme-switcher>
+
+    </ul>
+    </div>
+
+  </div>
+
+
+
+</nav>
+
+<router-outlet></router-outlet>
+
+</body>
+
+<br><br>
+
+<footer class="bg-light text-center text-lg-start">
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: #00000033;">
+    © 2023 Copyright:
+    <a class="text-dark" href="inicio">BestSeller Clothes</a>
+  </div>
+  <!-- Copyright -->
+</footer>
+
+</html>
+

@@ -1,0 +1,97 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+
+$light-theme: mat.define-light-theme(
+    ( 
+        color: (
+            primary: mat.define-palette(mat.$cyan-palette, 400),
+            accent: mat.define-palette(mat.$light-green-palette, A200),
+        ),
+
+        typography: mat.define-typography-config(),
+        density: 0,
+    )
+);
+
+$dark-theme: mat.define-dark-theme(
+    ( 
+        color: (
+            primary: mat.define-palette(mat.$deep-purple-palette, 900),
+            accent: mat.define-palette(mat.$pink-palette, 400),
+        ),
+
+        typography: mat.define-typography-config(),
+        density: 0,
+    )
+    
+);
+
+@include mat.all-component-themes($dark-theme);
+
+/* Definición de temas */
+.light-mode {
+    @include mat.all-component-colors($light-theme);
+  }
+  
+  :root {
+    --background-color: #ffffff;
+    --text-color: #000000;
+    --table-background: #f9f9f9;
+    --table-border: #dddddd;
+  }
+  
+  body.dark-mode {
+    --background-color: #121212;
+    --text-color: #ffffff; /* El texto será blanco en modo oscuro */
+    --table-background: #1e1e1e;
+    --table-border: #333333;
+  }
+  
+  /* Aplicación de estilos a las tablas */
+  table {
+    background-color: var(--table-background);
+    border: 1px solid var(--table-border);
+    color: var(--text-color); /* Color del texto dentro de las tablas */
+    transition: background-color 0.3s, color 0.3s;
+  }
+  
+  td, th {
+    color: var(--text-color); /* Asegura que las celdas hereden el color */
+    transition: color 0.3s;
+  }
+  
+  
+  /* Aplicación de estilos globales */
+  body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  
+  
+  p, h1, h2, h3, h4, h5, h6, span, a {
+    color: var(--text-color);
+    transition: color 0.3s;
+  }
+  
+  button {
+    background-color: var(--table-background);
+    color: var(--text-color);
+    border: 1px solid var(--table-border);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  
+  /* Estilos específicos del componente */
+  :host {
+    background-color: var(--background-color);
+    color: var(--text-color);
+  }
+  
+  table {
+    background-color: var(--table-background);
+    border: 1px solid var(--table-border);
+    color: var(--text-color);
+  }
+  

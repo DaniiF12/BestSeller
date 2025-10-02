@@ -1,0 +1,12 @@
+<html>
+
+
+<div class="container" [ngClass]="{'overlay': start}">
+  <h2 class="counter" *ngIf="start">{{ counter }}</h2>
+  <a *ngIf="!start" (click)="startCounter();"> <button type="button" class="btn btn-primary">
+    Click To Start
+  </button>
+</a>
+</div>
+
+</html>

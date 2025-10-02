@@ -1,0 +1,16 @@
+<html>
+ <main class="showpost">
+
+<br>
+
+<div class="card mx-auto mt-2" style="width: 18rem;">
+  <img class="card-img-top" src="{{post.photo}}" alt="Foto">
+  <div class="card-body">
+    <h5 class="card-title text-center">{{ post.title }}</h5>
+    <a (click)="aprobar()" class="btn btn-success">Aprobar</a>
+    <a (click)="eliminar()" class="btn btn-danger">Eliminar</a>
+  </div>
+</div>
+
+</main>
+</html>

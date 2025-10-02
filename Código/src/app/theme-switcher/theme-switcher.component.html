@@ -1,0 +1,11 @@
+
+  <div class="theme-toggle">
+  <label>
+    <input type="checkbox" (change)="onChange($event)" />
+    <i class="fa fa-sun icon-sun"></i>
+    <i class="fa fa-moon icon-moon"></i>
+    <span class="theme-text">Oscuro/Claro</span>
+  </label>
+</div>
+
+<div class="app-menu" [ngClass]="{ 'dark-theme': isDarkThemeActive }">

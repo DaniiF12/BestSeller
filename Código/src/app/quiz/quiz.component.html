@@ -1,0 +1,37 @@
+<html>
+<main class="quiz">
+<br>
+<div class="container">
+  <div *ngIf="prevAnswered.length < 11">
+  <p class="text-center">{{ prevAnswered.length }} of {{ quizzes.length }}</p>
+  <h1>{{ quizzes[currentQuiz].question }}</h1>
+
+<div class="answers">
+<ul class="answers__list" *ngFor="let quiz of quizzes[currentQuiz].answer">
+  <label><li @answer class="answers__item" appBackground [correctAnswer]="quiz.correct">
+      <input  type="radio" name="options" (change)="onAnswer(quiz.correct)" [disabled]="answerSelected">
+      {{ quiz.option }}
+  </li></label>
+</ul>
+</div>
+
+  </div>
+
+
+  <div *ngIf="prevAnswered.length > 10">
+  <button class="btn btn-success" style="width: 300px;border-radius: 10px;" (click)="showResult()" *ngIf="resultStatus === 'Show Result'">{{ resultStatus }}</button>
+  <button class="btn btn-primary" style="width: 300px;border-radius: 10px;" (click)="playAgain()" *ngIf="resultStatus !== 'Show Result'">{{ resultStatus }}</button>
+  <br><br>
+  <div *ngIf="result">
+    Correct Answers: <span style="color: green;font-size: 20px;"> {{ correctAnswers }} </span> | Incorrect Answers: <span style="color: red;font-size: 20px;"> {{ incorrectAnswers }} </span>
+    <br><br>
+    <h4>Skill Level:</h4> <h2 style="color: hotpink; font-family: Fantasy;">{{ skill }}</h2>
+    <img [src]="imageUrl"/>
+  </div>
+</div>
+
+
+</div>
+
+</main>
+</html>

@@ -1,0 +1,16 @@
+<html>
+ <main class="showentradas">
+
+<br>
+
+<div class="card mx-auto mt-2" style="width: 18rem;">
+  <div class="card-body">
+    <h5  style="color: black;" class="card-title text-center">{{ entrada.titulo }}</h5>
+    <p  style="color: black;" class="card-text"> {{ entrada.texto }} </p>
+    <a (click)="aprobar()" class="btn btn-success">Aprobar</a>
+    <a (click)="eliminar()" class="btn btn-danger">Eliminar</a>
+  </div>
+</div>
+
+ </main>
+</html>

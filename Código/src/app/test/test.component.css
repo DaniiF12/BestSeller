@@ -1,0 +1,115 @@
+/* Fondo general */
+body {
+    background-color: #f4f4f9; /* Color suave y moderno para el fondo */
+    font-family: 'Roboto', sans-serif; /* Fuente moderna */
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Estilos para el contenedor del quiz */
+  .test-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Centrado vertical completo */
+    background-color: #5770ff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  /* Título del test */
+  h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  /* Estilos para cada pregunta */
+  .question {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .question p {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+  }
+
+  /* Estilo para la imagen del resultado */
+.result-image {
+    width: 100%;
+    max-width: 300px;  /* Limitar el tamaño máximo de la imagen */
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  
+  /* Estilos para las opciones */
+  button {
+    background-color: #3498db; /* Color azul vibrante */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  /* Efecto hover para los botones */
+  button:hover {
+    background-color: #2980b9;
+  }
+  
+  /* Estilos del resultado final */
+  .result {
+    text-align: center;
+  }
+  
+  .result h2 {
+    font-size: 2rem;
+    color: #00eeff;
+    margin-bottom: 10px;
+  }
+  
+  .result p {
+    font-size: 1.1rem;
+    color: #00eeff;
+    margin-top: 10px;
+  }
+  
+  /* Estilos para las opciones dentro de la lista */
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  li {
+    margin-bottom: 10px;
+  }
+  
+  /* Estilo del enlace para reiniciar el test */
+  .result a {
+    text-decoration: none;
+    color: #3498db;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    display: inline-block;
+    font-weight: bold;
+  }
+  
+  .result a:hover {
+    color: #2980b9;
+  }
+  

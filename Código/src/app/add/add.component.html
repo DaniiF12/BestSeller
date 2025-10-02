@@ -1,0 +1,118 @@
+<html>
+<main class="add">
+<br>
+<div *ngIf="isAdmin()">
+
+
+  <h2 class="text-center">Add User</h2>
+  <div *ngIf="Error" class="text-center text-danger">
+     <p> Please fill the entire form, Maybe some field is not correct </p>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-3">
+
+    </div>
+
+    <div class="col-md-6 col-md-offset-3">
+
+      <div class="jumbotron">
+
+        <form [formGroup]="angForm" (ngSubmit)="postdata(angForm)" autocomplete="off" class="p-5" id="formulario">
+
+          <div class="form-group">
+
+            <label class="m-1" for="name">Name</label>
+            <input
+              [class.is-invalid]="angForm.get('name')?.touched && angForm.get('name')?.invalid"
+              formControlName="name"
+              type="text"
+              name="name"
+              formControlName="name"
+              autocomplete="off"
+              class="form-control input-sm"
+              placeholder="Name"
+              required
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label class="m-1" for="email">Email</label>
+            <input
+              [class.is-invalid]="angForm.get('email')?.touched && angForm.get('email')?.invalid"
+              formControlName="email"
+              type="email"
+              name="email"
+              formControlName="email"
+              autocomplete="off"
+              class="form-control input-sm"
+              placeholder="Email"
+              required
+            >
+            <div class="valid-feedback" > Valid Email </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <label class="m-1" for="photo">Photo</label>
+            <br>
+            <img [src]="url" height="200" alt="">
+            <br>
+            <input
+              [class.is-invalid]="angForm.get('photo')?.touched && angForm.get('photo')?.invalid"
+              formControlName="photo"
+              type="file"
+              #fileImage
+              (change)="selectFile($event)"
+              name="photo"
+              formControlName="photo"
+              autocomplete="off"
+              class="form-control input-sm"
+              placeholder="Photo"
+              required
+            >
+            <div class="valid-feedback" > Valid photo </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label class="m-1" for="Password">Password</label>
+            <input
+              [class.is-invalid]="angForm.get('password')?.touched && angForm.get('password')?.invalid"
+              formControlName="password"
+              type="password"
+              name="Password"
+              formControlName="password"
+              autocomplete="off"
+              class="form-control input-sm"
+              placeholder="Password"
+              required
+            >
+            <div class="invalid-feedback" > Please insert a Password with at least 5 characters </div>
+
+          </div>
+
+          <button type="submit" class="btn btn-success m-2" >Add User</button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+    </div>
+
+  </div>
+
+  </div>
+
+</main>
+</html>

@@ -1,0 +1,46 @@
+<html>
+<main class="deseos">
+<br><br><br>
+<div>
+
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h3  style="color: black;">Lista De Deseos</h3>
+      </div>
+      <div class="card-body">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>NOMBRE</th>
+              <th>MARCA</th>
+              <th>TIPO</th>
+              <th>NOTA</th>
+              <th>FOTO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let deseo of deseos; let iControl=index" class="text-center">
+              <td>{{deseo.name}}</td>
+              <td>{{deseo.marca}}</td>
+              <td>{{deseo.tipo}}</td>
+              <td>{{deseo.nota}}</td>
+              <td> <div id="divfoto" class='col-md-4'>
+                <img id="foto" class='center-block img-responsive'
+                     [style.width.px]='200'
+                     [style.margin.px]='2'
+                     [src]='deseo.photo'
+                     [title]='deseo.name'>
+              </div></td>
+              <td><button class="btn btn-danger" style="margin-left: 10px;" (click)="deleteDeseo(deseo.id, iControl)">Eliminar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+</main>
+</html>

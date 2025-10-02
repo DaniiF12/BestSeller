@@ -1,0 +1,54 @@
+<html>
+<main class="sudaderas">
+
+<br><br><br>
+
+<div class="container">
+  <nav class="navbar navbar-expand-sm navbar-primary bg-transparent">
+    <form class="form">
+      <ul class="navbar-nav m-1 ">
+        <li class="navbar-item">
+          <input type="text" class="form-control" name="filterSearch" id="filtro" placeholder="search" [(ngModel)]="filterSearch">
+        </li>
+
+        <li class="navbar-item"><a class="nav-link" (click)="ordenarNota()"><button class="btn btn-link"  style="color: #AD3DFF; font-weight: bold;" >Ordenar por nota</button></a></li>
+        <li class="navbar-item"><a class="nav-link" (click)="mostrarPostsZapatillas()"><button class="btn btn-link"  style="color: #AD3DFF; font-weight: bold;" >Todos</button></a></li>
+        <li class="navbar-item"><a class="nav-link" (click)="mostrarPostsNikeZapatillas()"><button class="btn btn-link"  style="color: #AD3DFF; font-weight: bold;" ><img src="https://pngimg.com/uploads/nike/nike_PNG5.png" class="img-fluid"
+          alt="Nike - logo" style="max-height: 30px"></button></a></li>
+        <li class="navbar-item"><a class="nav-link" (click)="mostrarPostsAdidasZapatillas()"><button class="btn btn-link"  style="color: #AD3DFF; font-weight: bold;" ><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Adidas_Logo.svg/1280px-Adidas_Logo.svg.png" class="img-fluid"
+          alt="Adidas - logo" style="max-height: 30px"></button></a></li>
+          <li class="navbar-item"><a class="nav-link" (click)="mostrarPostsReebokZapatillas()"><button class="btn btn-link"  style="color: #AD3DFF; font-weight: bold;" ><img src="https://1000logos.net/wp-content/uploads/2017/05/Reebok-logo.png" class="img-fluid"
+            alt="Reebok - logo" style="max-height: 30px"></button></a></li>        
+            <li class="navbar-item"><a class="nav-link" (click)="mostrarPostsNewBalanceZapatillas()"><button class="btn btn-link"  style="color: #AD3DFF; font-weight: bold;" ><img src="https://logos-world.net/wp-content/uploads/2020/09/New-Balance-Emblem.png" class="img-fluid"
+              alt="NewBalance - logo" style="max-height: 30px"></button></a></li> 
+
+
+      </ul>
+    </form>
+  </nav>
+  <br><br>
+  <h5 style="color: aqua; margin: auto; text-align: center;">Filtrar por nota</h5>
+  <ngx-slider (userChange)="sliderNotaZapatillas(value, highValue)" [(value)]="value" [(highValue)]="highValue" [options]="options"></ngx-slider>
+
+  <div class="card bg-transparent">
+  <div class="row d-flex justify-content-around">
+    <div *ngFor="let post of posts | postFilter:filterSearch " class="card bg-light col-12 col-sm-6 col-lg-4 mb-2">
+      <a style=" text-decoration: none;" [routerLink]="['/galeria', post.id]">
+        <div id="divfoto">
+          <img id="foto" class="card-img-top rounded" src="{{post.photo}}">
+          <div  class="card-body"><h4 class="card-title" style="color: black;">{{post.title}}<span style="float: right;color:rgb(255, 136, 0)">{{post.nota}}<svg style="margin-bottom: 7px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+            <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+          </svg></span></h4>
+            <br>
+          <div  class="card-body"><h5 class="card-title" style="float: right; font-size: 18px; color: rgb(0, 47, 255);">{{post.marca}} / {{post.tipo}}</h5>
+          </div>
+          </div>
+        </div>
+    </a>
+    </div>
+  </div>
+</div>
+</div>
+
+</main>
+</html>

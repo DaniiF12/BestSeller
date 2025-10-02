@@ -1,0 +1,82 @@
+<html>
+<main class="listar">
+<br><br><br>
+<div *ngIf="isAdmin()">
+
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h3>Users</h3>
+      </div>
+      <div class="card-body">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>NOMBRE</th>
+              <th>EMAIL</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users; let iControl=index" class="text-center">
+              <td>{{user.id}}</td>
+              <td>{{user.name}}</td>
+              <td>{{user.email}}</td>
+              <td>{{user.status}}</td>
+              <td><button class="btn btn-info" (click)="getUser(user.id)">Editar</button></td>
+              <td><button class="btn btn-danger" style="margin-left: 10px;" (click)="deleteUser(user.id, iControl)">Eliminar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-md-4" class="text-center">
+        <form class="card border-dark p-2" [formGroup]="userForm">
+          <input type="text" readonly="readonly" formControlName="id"  aria-describedby="id" class="p-2 mb-2" placeholder="Id"/>
+           <input type="text" formControlName="name"  aria-describedby="name" class="p-2 mb-2" placeholder="Name"/>
+           <input type="email" formControlName="email" class="p-2 mb-2" placeholder="Email"/>
+           <input type="number" formControlName="status" class="p-2 mb-2" placeholder="Status" min="0" max="1"/>
+           <button type="submit" class="btn btn-info" (click)="updateUser()">
+               Editar
+          </button>
+       </form>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h3>Posts</h3>
+      </div>
+      <div class="card-body">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>TITLE</th>
+              <th>PHOTO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let post of posts; let iControl=index" class="text-center">
+              <td>{{post.id}}</td>
+              <td>{{post.title}}</td>
+              <div class="profile_pic-wrap">
+              <td><img src="{{post.photo}}" width="100px" height="50px"></td>
+              </div>
+              <td><button class="btn btn-danger" style="margin-left: 10px;" (click)="deletePost(post.id, iControl)">Eliminar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+
+  </div>
+
+</main>
+</html>

@@ -1,0 +1,113 @@
+<html>
+<main class="blog">
+  <br><br><br>
+  <div class="container mt-2">
+  <div class="card">
+    <div class="card-header">
+      <h3  style="color: black;">Blog</h3>
+    </div>
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>TITULO</th>
+            <th>TEXTO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entrada of entradas" class="text-center">
+            <td>{{entrada.id}}</td>
+            <td>{{entrada.titulo}}</td>
+            <td>{{entrada.texto}}</td>
+            <td><button class="btn btn-danger" *ngIf="logoutbtn && isAdmin() || isModerador()" (click)="deleteEntrada(entrada.id, iControl)">Eliminar</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-md-4" class="text-center">
+
+    </div>
+
+  </div>
+</div>
+
+<br>
+
+<div *ngIf="isAutenticado()">
+
+  <div *ngIf="Error" class="text-center text-danger">
+     <p> Porfavor rellena todo </p>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-3">
+
+    </div>
+
+    <div class="col-md-6 col-md-offset-3">
+
+      <div class="jumbotron">
+
+        <form [formGroup]="angForm" (ngSubmit)="postdata(angForm)" autocomplete="off" class="p-5" id="formulario">
+
+          <div class="form-group">
+            <h2 class="text-center">Añadir hilo</h2>
+
+            <label class="m-1" for="titulo">Titulo</label>
+            <input
+              [class.is-invalid]="angForm.get('titulo')?.touched && angForm.get('titulo')?.invalid"
+              formControlName="titulo"
+              type="text"
+              name="titulo"
+              formControlName="titulo"
+              autocomplete="off"
+              class="form-control input-sm"
+              placeholder="Titulo"
+              required
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label class="m-1" for="texto">Texto</label>
+            <textarea
+            [class.is-invalid]="angForm.get('texto')?.touched && angForm.get('texto')?.invalid"
+              formControlName="texto"
+              name="texto"
+              formControlName="texto"
+              autocomplete="off"
+              class="form-control input-sm"
+              placeholder="Texto"
+              required
+              rows="10"
+              cols="50">
+            </textarea>
+
+            <div class="valid-feedback" > Valid text </div>
+
+          </div>
+
+
+
+
+          <button type="submit" class="btn btn-success m-2">Añadir</button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+    </div>
+
+  </div>
+
+</div>
+
+</main>
+</html>

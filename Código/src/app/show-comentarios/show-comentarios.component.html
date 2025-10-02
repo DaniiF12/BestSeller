@@ -1,0 +1,12 @@
+<html>
+<main class="comentarios">
+  <div *ngFor="let comentario of comentarios " >
+    <div>
+      <h5 style="color:#00bb2d">{{comentario.comentario}}</h5>
+      <h3 style="color:lightgreen">{{comentario.nota}}</h3>
+      <button class="btn btn-danger" *ngIf="logoutbtn && isAdmin() || isModerador()" (click)="deleteComentario(comentario.id, iControl)">Eliminar</button>
+    <p></p>
+    </div>
+  </div>
+</main>
+</html>

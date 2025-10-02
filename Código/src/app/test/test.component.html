@@ -1,0 +1,26 @@
+<div class="test-container" *ngIf="currentQuestion < questions.length; else resultTemplate">
+  <div class="question">
+    <h1>Test de Moda</h1>
+    <p>{{ questions[currentQuestion].question }}</p>
+    <ul>
+      <li *ngFor="let option of questions[currentQuestion].options">
+        <button (click)="selectAnswer(currentQuestion, option)">{{ option }}</button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<ng-template #resultTemplate>
+  <div class="result">
+    <h2>Resultado</h2>
+    <p>{{ recommendedItem }}</p>
+    
+    <!-- Mostrar la imagen según el resultado -->
+    <div *ngIf="resultImage">
+      <img [src]="resultImage" alt="Recomendación de moda" class="result-image">
+    </div>
+
+    <!-- Enlace para reiniciar el test -->
+    <a href="test" (click)="restartTest()">Reiniciar Test</a>
+  </div>
+</ng-template>

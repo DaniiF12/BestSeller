@@ -1,0 +1,143 @@
+<html>
+<main class="addpost">
+
+<br>
+
+<h2 class="text-center">Añadir Ropa</h2>
+<div *ngIf="Error" class="text-center text-danger">
+   <p> Please fill the entire form, Maybe some field is not correct </p>
+</div>
+
+<div class="row">
+
+  <div class="col-md-3">
+
+  </div>
+
+  <div class="col-md-6 col-md-offset-3">
+
+    <div class="jumbotron">
+
+      <form [formGroup]="angForm" (ngSubmit)="postdata(angForm)" autocomplete="off" class="p-5" id="formulario">
+
+        <div class="form-group">
+
+          <label class="m-1" for="name">Nombre</label>
+          <input
+            [class.is-invalid]="angForm.get('title')?.touched && angForm.get('title')?.invalid"
+            formControlName="title"
+            type="text"
+            name="title"
+            formControlName="title"
+            autocomplete="off"
+            class="form-control input-sm"
+            placeholder="Nombre"
+            required
+          >
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label class="m-1" for="photo">Foto</label>
+          <br>
+          <img [src]="url" height="200" alt="">
+          <br>
+          <input
+            [class.is-invalid]="angForm.get('photo')?.touched && angForm.get('photo')?.invalid"
+            formControlName="photo"
+            type="file"
+            #fileImage
+            (change)="selectFile($event)"
+            name="photo"
+            formControlName="photo"
+            autocomplete="off"
+            class="form-control input-sm"
+            placeholder="Foto"
+            required
+          >
+          <div class="valid-feedback" > Valid photo </div>
+
+        </div>
+
+        <div class="form-group">
+
+          <label class="m-1" for="name">Marca</label>
+          <select
+          [class.is-invalid]="angForm.get('marca')?.touched && angForm.get('marca')?.invalid"
+          formControlName="marca"
+          name="marca"
+          formControlName="marca"
+          autocomplete="off"
+          class="form-control input-sm"
+          placeholder="Marca"
+          required>
+          <option value="Nike" selected>Nike</option>
+            <option value="Adidas">Adidas</option>
+            <option value="Reebok">Reebok</option>
+            <option value="New Balance">New Balance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+
+          <label class="m-1" for="name">Tipo</label>
+          <select
+          [class.is-invalid]="angForm.get('tipo')?.touched && angForm.get('tipo')?.invalid"
+            formControlName="tipo"
+            type="text"
+            name="tipo"
+            formControlName="tipo"
+            autocomplete="off"
+            class="form-control input-sm"
+            placeholder="Tipo"
+            required>
+            <option value="Sudadera" selected>Sudadera</option>
+            <option value="Camiseta">Camiseta</option>
+            <option value="Pantalón">Pantalón</option>
+            <option value="Zapatillas">Zapatillas</option>
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label class="m-1" for="name">Nota</label>
+          <input
+            [class.is-invalid]="angForm.get('nota')?.touched && angForm.get('nota')?.invalid"
+            formControlName="nota"
+            type="number"
+            name="nota"
+            formControlName="nota"
+            autocomplete="off"
+            class="form-control input-sm"
+            placeholder="Nota"
+            min="0"
+            max="10"
+            required
+          >
+
+        </div>
+
+
+        <button type="submit" class="btn btn-success m-2" >Añadir Ropa</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <div class="col-md-3">
+
+  </div>
+
+</div>
+
+
+</main>
+</html>
+

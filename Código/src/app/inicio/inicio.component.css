@@ -1,0 +1,88 @@
+#bestsellerphoto{
+  width: 35%;
+  border-radius: 5%;
+  position: relative;
+  margin: 5% 5%;
+  float: left;
+}
+
+#compara{
+  font-family:Garamond;
+  font-size: 25px;
+  margin-top: 6%;
+  /*color: white;*/
+}
+
+#bs{
+  /*color: white;*/
+  font-weight: bold;
+}
+
+#info{
+  font-family:Garamond;
+  font-size: 20px;
+  margin-top: 3%;
+}
+
+#textophoto{
+  float: left;
+}
+
+#registrarse {
+  background: none;
+  border: 0;
+  color: #AD3DFF;
+  /* cursor: default; */
+  font: inherit;
+  line-height: normal;
+  overflow: visible;
+  padding: 0;
+  -webkit-user-select: none; /* for button */
+   -webkit-appearance: button; /* for input */
+     -moz-user-select: none;
+      -ms-user-select: none;
+}
+
+#registrarse:hover {
+  color: lightgreen;
+}
+
+#marcasdiv{
+  float: right;
+  margin-right: 5%;
+  margin-top: 3%;
+}
+
+#marcasphoto{
+  width: 45%;
+  float: right;
+  position: relative;
+  margin: auto;
+}
+
+#textomarcas{
+  /*color: white;*/
+}
+
+#empieza{
+  float: left;
+  margin-left: 10%;
+  margin-top: 2%;
+  /*color: white;*/
+  font-family:Garamond;
+  font-size: 25px;
+}
+
+#comparar{
+  text-align: center;
+  margin-left: 25%;
+  font-family:Garamond;
+  font-size: 20px;
+  /*color: white;*/
+  margin-top: 1%;
+}
+
+#comparar:hover{
+  color: #AD3DFF;
+}
+

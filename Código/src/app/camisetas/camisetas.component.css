@@ -1,0 +1,16 @@
+#divfoto{
+    width: 400px;
+    height: 400px;
+    margin: 20px;
+  }
+  
+  #foto{
+    width: 100%;
+    height: 100%;
+    transition: 0.5s;
+    object-fit: cover;
+  }
+  
+  #foto:hover{
+    transform: scale(1.2);
+  }

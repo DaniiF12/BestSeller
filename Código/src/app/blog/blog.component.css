@@ -1,0 +1,11 @@
+#formulario {
+  border: 1 px solid black;
+  border-radius: 50px;
+  background-color: rgb(150, 150, 150, 0.5);
+  margin-top: 180px;
+}
+
+.card-header{
+  color: black;
+}
+
