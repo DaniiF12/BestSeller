@@ -1,26 +1,33 @@
-# Comparador de Precios de Ropa 👗🛒
+# Comparador de Precios de Ropa 👕👟
 
-App web que compara el precio de una prenda en distintas tiendas y muestra el más económico.
+Proyecto realizado como trabajo final de grado superior.  
+Aplicación web que permite comparar el precio de una prenda en distintas tiendas y ver dónde es más barata.
 
-## Stack
-- **Frontend**: Angular, HTML, CSS, Bootstrap
-- **Backend**: PHP (API)
-- **Base de datos**: MySQL
-- **Entorno local**: XAMPP
+## Tecnologías utilizadas
+- **Frontend:** Angular, HTML, CSS, Bootstrap
+- **Backend:** PHP
+- **Base de datos:** MySQL
+- **Otros:** XAMPP para entorno local
 
-## Funcionalidades
+## Funcionalidades principales
 - Catálogo de prendas
-- Detalle + lista de tiendas con precios (ordenadas de menor a mayor)
-- Búsqueda/filtrado
-- Datos de ejemplo incluidos
+- Comparación de precios entre distintas tiendas
+- Ordenación por precio (de menor a mayor)
+- Búsqueda y filtrado de productos
 
-## Cómo ejecutarlo (igual que lo tengo en local con XAMPP)
-1. Inicia **Apache** y **MySQL** en XAMPP.
-2. Crea la BD (p.ej. `tienda`) y **importa** `db/schema.sql` desde phpMyAdmin.
-3. Coloca el backend (carpeta `Codigo/backend` o `api`) en `C:\xampp\htdocs\comparador\api\`.
-4. Ajusta credenciales en `config.php` si hace falta (user/password de MySQL).
-5. Levanta el **frontend Angular** (si aplica):
-   ```bash
-   cd Codigo/frontend
-   npm install
-   npm start
+## Cómo probarlo
+1. Instalar XAMPP.
+2. Copiar la carpeta `Código` dentro de `htdocs/`.
+3. Crear una base de datos en MySQL y **importar** el archivo de `BBDD/`.
+4. Abrir el navegador en `http://localhost/` para usar la aplicación.
+
+## Documentación incluida
+- Plan de empresa y memoria
+- Plan de tesorería
+- Presentación
+- Vídeo demostración
+
+## Capturas / Vídeo
+Se puede ver el funcionamiento en la carpeta `Video/`.
+
+---
